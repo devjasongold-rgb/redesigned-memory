@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoff Appraisal Associates — Capital Equipment Appraisals</title>
+<meta name="description" content="Nationally recognized capital equipment appraisers serving banks, law firms, manufacturers, and more. 50+ years of certified expertise in Minneapolis, MN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKEN SYSTEM ─────────────────────────────────────────────── */
+  :root {
+    --ink:       #1a1814;
+    --steel:     #3b4250;
+    --mid:       #7a7e88;
+    --rule:      #d6d2c8;
+    --cream:     #f8f5ef;
+    --white:     #ffffff;
+    --gold:      #b8903a;
+    --gold-lt:   #d4ab5a;
+    --burgundy:  #7c2d2d;
+    --shadow:    rgba(26,24,20,0.08);
+
+    --ff-display: 'Playfair Display', Georgia, serif;
+    --ff-body:    'Inter', system-ui, sans-serif;
+    --ff-serif:   'Libre Baskerville', Georgia, serif;
+
+    --nav-h: 72px;
+    --section-gap: 96px;
+    --max: 1160px;
+    --radius: 3px;
+
+    --ease: cubic-bezier(.22,.68,0,1.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ──────────────────────────────────────────────────────── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center;
+    padding: 0 clamp(20px, 5vw, 48px);
+    transition: box-shadow .3s;
+  }
+  .nav.scrolled { box-shadow: 0 2px 20px var(--shadow); }
+
+  .nav-logo {
+    display: flex; flex-direction: column; gap: 1px;
+    text-decoration: none; margin-right: auto;
+  }
+  .nav-logo-main {
+    font-family: var(--ff-display);
+    font-size: 18px; font-weight: 700;
+    color: var(--ink); letter-spacing: .02em;
+    line-height: 1;
+  }
+  .nav-logo-sub {
+    font-size: 10px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 500;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--steel); text-decoration: none;
+    position: relative; padding-bottom: 2px;
+    transition: color .2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -2px;
+    width: 0; height: 1.5px; background: var(--gold);
+    transition: width .25s var(--ease);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    margin-left: 32px;
+    background: var(--gold);
+    color: var(--white) !important;
+    padding: 9px 22px !important;
+    border-radius: var(--radius);
+    letter-spacing: .08em !important;
+  }
+  .nav-cta:hover { background: var(--gold-lt); }
+  .nav-cta::after { display: none !important; }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+    margin-left: auto;
+  }
+  .nav-toggle span {
+    display: block; width: 24px; height: 2px;
+    background: var(--ink);
+    transition: transform .25s, opacity .25s;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────────── */
+  .hero {
+    padding-top: var(--nav-h);
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--cream);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: clamp(48px, 8vw, 96px) clamp(24px, 5vw, 80px);
+    position: relative; z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 600; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1.5px; background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .hero-h1 {
+    font-family: var(--ff-display);
+    font-size: clamp(38px, 5.5vw, 72px);
+    font-weight: 700; line-height: 1.1;
+    color: var(--ink); margin-bottom: 24px;
+  }
+  .hero-h1 em {
+    font-style: italic; color: var(--burgundy);
+  }
+
+  .hero-sub {
+    font-size: 17px; color: var(--steel);
+    max-width: 480px; line-height: 1.7;
+    margin-bottom: 40px;
+    font-family: var(--ff-serif);
+    font-style: italic;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--ff-body);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    transition: all .22s var(--ease);
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--white);
+  }
+  .btn-primary:hover {
+    background: #a07c30; transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(184,144,58,0.35);
+  }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  .btn-outline:hover {
+    background: var(--ink); color: var(--white);
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .stat-num {
+    font-family: var(--ff-display);
+    font-size: 36px; font-weight: 700;
+    color: var(--burgundy); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--mid);
+    font-weight: 500;
+  }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-right-inner {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(160deg, #2a2318 0%, #3d3224 35%, #1e1a13 100%);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px;
+    clip-path: polygon(5% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .hero-industry-label {
+    font-size: 10px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 600; margin-bottom: 16px;
+  }
+  .hero-services-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .hero-services-list li {
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--ff-display);
+    font-size: clamp(14px, 1.8vw, 20px);
+    color: rgba(255,255,255,0.85);
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-services-list li:last-child { border-bottom: none; }
+  .hero-services-list li::before {
+    content: '';
+    display: block; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION COMMON ───────────────────────────────────────────── */
+  section { padding: var(--section-gap) clamp(20px, 5vw, 48px); }
+
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 600; display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 40px;
+    height: 1.5px; background: var(--gold);
+  }
+  .section-h2 {
+    font-family: var(--ff-display);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--ink); margin-bottom: 16px;
+  }
+  .section-lead {
+    font-family: var(--ff-serif);
+    font-style: italic;
+    font-size: 18px; color: var(--steel);
+    max-width: 560px; line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* ── SERVICES ─────────────────────────────────────────────────── */
+  #services { background: var(--white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: 48px;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 36px 32px;
+    transition: background .2s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height .3s var(--ease);
+  }
+  .service-card:hover { background: var(--cream); }
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon {
+    font-size: 28px; margin-bottom: 16px; display: block;
+  }
+  .service-title {
+    font-family: var(--ff-display);
+    font-size: 20px; font-weight: 600;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .service-desc {
+    font-size: 14px; color: var(--mid); line-height: 1.65;
+  }
+
+  /* ── ABOUT / VALUES ───────────────────────────────────────────── */
+  #about { background: var(--cream); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .about-body p {
+    font-size: 16px; color: var(--steel);
+    line-height: 1.8; margin-bottom: 20px;
+  }
+  .cert-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px;
+  }
+  .badge {
+    font-size: 11px; letter-spacing: .12em;
+    text-transform: uppercase; font-weight: 600;
+    color: var(--burgundy);
+    border: 1.5px solid var(--burgundy);
+    padding: 6px 14px; border-radius: 2px;
+  }
+
+  .values-stack {
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--rule);
+  }
+  .value-item {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    transition: background .2s;
+    position: relative;
+  }
+  .value-item:last-child { border-bottom: none; }
+  .value-item:hover { background: white; }
+  .value-head {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .value-name {
+    font-family: var(--ff-display);
+    font-size: 17px; font-weight: 600; color: var(--ink);
+  }
+  .value-tag {
+    font-size: 10px; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 600; padding: 4px 10px;
+    border: 1px solid var(--gold); border-radius: 2px;
+  }
+  .value-def {
+    font-size: 13.5px; color: var(--mid);
+    line-height: 1.65; margin-top: 10px;
+    display: none;
+  }
+  .value-item.open .value-def { display: block; }
+  .value-item.open { background: var(--white); }
+
+  /* ── INDUSTRIES ───────────────────────────────────────────────── */
+  #industries { background: var(--ink); }
+  #industries .section-label { color: var(--gold-lt); }
+  #industries .section-label::after { background: var(--gold-lt); }
+  #industries .section-h2 { color: var(--white); }
+  #industries .section-lead { color: rgba(255,255,255,0.55); }
+
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-top: 48px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .industry-card {
+    background: var(--ink);
+    padding: 32px 24px;
+    text-align: center;
+    transition: background .2s;
+  }
+  .industry-card:hover { background: #26221b; }
+  .industry-icon { font-size: 32px; margin-bottom: 12px; display: block; }
+  .industry-name {
+    font-family: var(--ff-display);
+    font-size: 16px; font-weight: 600;
+    color: rgba(255,255,255,0.88);
+  }
+
+  /* ── CLIENTS ──────────────────────────────────────────────────── */
+  #clients { background: var(--cream); }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+  .client-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 28px 20px;
+    text-align: center;
+    border-radius: var(--radius);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .client-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 4px 16px var(--shadow);
+  }
+  .client-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+  .client-name {
+    font-size: 13px; font-weight: 600;
+    color: var(--steel); letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  /* ── TEAM ─────────────────────────────────────────────────────── */
+  #team { background: var(--white); }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px; margin-top: 48px;
+  }
+  .team-card {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .team-card:hover {
+    box-shadow: 0 8px 32px var(--shadow);
+    transform: translateY(-2px);
+  }
+  .team-avatar {
+    height: 10px;
+    background: linear-gradient(90deg, var(--ink) 0%, var(--burgundy) 100%);
+  }
+  .team-body { padding: 28px 28px 32px; }
+  .team-name {
+    font-family: var(--ff-display);
+    font-size: 22px; font-weight: 600; color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .team-title {
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 16px;
+  }
+  .team-certs {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+  }
+  .team-cert {
+    font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    font-weight: 700; color: var(--burgundy);
+    border: 1px solid rgba(124,45,45,0.3);
+    padding: 4px 8px; border-radius: 2px;
+  }
+  .team-bio {
+    font-size: 14px; color: var(--mid); line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .team-email {
+    font-size: 13px; color: var(--gold); text-decoration: none;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .team-email:hover { color: var(--burgundy); }
+
+  /* ── CONTACT ──────────────────────────────────────────────────── */
+  #contact {
+    background: linear-gradient(135deg, #1e1a13 0%, #2e271c 50%, #1a1510 100%);
+  }
+  #contact .section-label { color: var(--gold-lt); }
+  #contact .section-label::after { background: var(--gold-lt); }
+  #contact .section-h2 { color: var(--white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 48px;
+  }
+
+  .contact-info { color: rgba(255,255,255,0.75); }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .contact-icon {
+    font-size: 20px; flex-shrink: 0; margin-top: 2px;
+  }
+  .contact-detail-label {
+    font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 4px;
+  }
+  .contact-detail-val {
+    font-size: 15px; color: rgba(255,255,255,0.85);
+  }
+  .contact-detail-val a {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+  }
+  .contact-detail-val a:hover { color: var(--gold); }
+
+  .contact-form {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+  .field input, .field select, .field textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-family: var(--ff-body); font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .field input::placeholder, .field textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+  .field select option { background: #2e271c; color: white; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--gold);
+  }
+  .field textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    display: flex; gap: 16px; align-items: center;
+  }
+  .form-note {
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────────────── */
+  footer {
+    background: var(--ink);
+    padding: 32px clamp(20px, 5vw, 48px);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand {
+    font-family: var(--ff-display);
+    font-size: 15px; color: rgba(255,255,255,0.7);
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-links {
+    display: flex; gap: 24px; list-style: none;
+  }
+  .footer-links a {
+    font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 12px; color: rgba(255,255,255,0.3);
+    width: 100%; text-align: center; margin-top: 8px;
+  }
+
+  /* ── MOBILE MENU ──────────────────────────────────────────────── */
+  .mobile-nav {
+    display: none;
+    position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    z-index: 99;
+    flex-direction: column;
+    padding: 16px 24px 24px;
+    gap: 4px;
+    box-shadow: 0 8px 32px var(--shadow);
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-size: 15px; font-weight: 500;
+    color: var(--ink); text-decoration: none;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+    letter-spacing: .04em;
+  }
+  .mobile-nav a:last-child {
+    border-bottom: none;
+    color: var(--gold); font-weight: 600;
+    margin-top: 8px;
+  }
+
+  /* ── TOAST ────────────────────────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 999;
+    background: var(--ink); color: var(--white);
+    padding: 14px 24px; border-radius: 4px;
+    font-size: 14px; font-weight: 500;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    transform: translateY(80px); opacity: 0;
+    transition: all .35s var(--ease);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ───────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: unset; }
+    .hero-right { display: none; }
+    .hero-left { padding: 48px 24px 56px; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+
+    .nav-links, .nav-cta { display: none !important; }
+    .nav-toggle { display: flex; }
+
+    footer { justify-content: center; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+
+  @media (max-width: 540px) {
+    :root { --section-gap: 64px; }
+    .hero-stats { gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── SCROLL ANIMATION ─────────────────────────────────────────── */
+  [data-fade] {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  [data-fade].visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-main">Hoff Appraisal</span>
+    <span class="nav-logo-sub">Associates · Est. 1970s</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#industries" onclick="closeMobile()">Industries</a>
+  <a href="#team" onclick="closeMobile()">Our Team</a>
+  <a href="#contact" onclick="closeMobile()">Get a Quote →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Capital Equipment Appraisals</div>
+    <h1 class="hero-h1">
+      Precision valuations<br>built on<br><em>50 years of trust.</em>
+    </h1>
+    <p class="hero-sub">
+      Hoff Appraisal Associates delivers certified, USPAP-compliant equipment appraisals to banks, law firms, manufacturers, and more — nationwide.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Request an Appraisal</a>
+      <a href="#services" class="btn btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Years in service</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Certified appraisers</div>
+      </div>
+      <div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Valuation types</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <div class="hero-industry-label">Industries Served</div>
+      <ul class="hero-services-list">
+        <li>Metalworking &amp; Machining</li>
+        <li>Plastics &amp; Woodworking</li>
+        <li>Construction Equipment</li>
+        <li>Printing &amp; Graphic Arts</li>
+        <li>Tool, Die &amp; CNC</li>
+        <li>Medical Equipment</li>
+        <li>Investment Recovery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label" data-fade>What we do</div>
+    <h2 class="section-h2" data-fade>Appraisal services<br>for every need</h2>
+    <p class="section-lead" data-fade>From equipment financing to plant liquidation, Hoff provides accurate, confidential valuations that hold up in court, in the boardroom, and at the bank.</p>
+
+    <div class="services-grid" data-fade>
+      <div class="service-card">
+        <span class="service-icon">🏦</span>
+        <div class="service-title">Equipment Financing</div>
+        <p class="service-desc">Supporting banks and leasing companies with reliable collateral valuations that reduce lending risk and accelerate approvals.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">⚖️</span>
+        <div class="service-title">Legal &amp; Estate Planning</div>
+        <p class="service-desc">Expert opinions that satisfy court requirements, estate settlements, and partnership dissolutions — delivered with full USPAP compliance.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📊</span>
+        <div class="service-title">Tax &amp; Accounting</div>
+        <p class="service-desc">Certified values for tax purposes and annual financial reviews, trusted by accounting firms and CPAs across the country.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🛡️</span>
+        <div class="service-title">Insurance Valuations</div>
+        <p class="service-desc">Insurable cash value reports that ensure accurate coverage — including machine cost, freight, rigging, and installation.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏭</span>
+        <div class="service-title">Plant Liquidation</div>
+        <p class="service-desc">End-to-end investment recovery and plant liquidation advisory, helping clients maximize returns on surplus assets.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📋</span>
+        <div class="service-title">Orderly &amp; Forced Liquidation</div>
+        <p class="service-desc">Properly scoped orderly and forced liquidation values for private sales, auctions, and restructuring situations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT & VALUES -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div data-fade>
+        <div class="section-label">Our story</div>
+        <h2 class="section-h2">Trusted by lenders,<br>lawyers, and manufacturers<br>for decades.</h2>
+        <div class="about-body">
+          <p>Hoff Appraisal Associates has spent more than 50 years earning the trust of the country's most demanding clients — from national banks and Fortune 500 manufacturers to family law courts and insurance carriers.</p>
+          <p>Founded on the principle that an appraisal is only as good as the expertise behind it, Hoff's team of certified senior appraisers brings hands-on industry knowledge to every engagement. We don't just look up values — we understand the machines.</p>
+          <p>Our work extends nationally and internationally, including engagements in Europe and South America. All appraisals comply with USPAP guidelines, the gold standard of the profession.</p>
+        </div>
+        <div class="cert-badges">
+          <span class="badge">USPAP Certified</span>
+          <span class="badge">ASA Accredited</span>
+          <span class="badge">EAANA Member</span>
+          <span class="badge">CSA Certified</span>
+        </div>
+      </div>
+
+      <div data-fade>
+        <div class="section-label">Definitions of value</div>
+        <div class="values-stack">
+          <div class="value-item open" onclick="toggleValue(this)">
+            <div class="value-head">
+              <span class="value-name">Market Value</span>
+              <span class="value-tag">Most Common</span>
+            </div>
+            <p class="value-def">The most probable price a willing buyer and seller would agree upon in an arm's-length transaction — with both parties fully informed and neither under compulsion. Also known as Fair Market Value.</p>
+          </div>
+          <div class="value-item" onclick="toggleValue(this)">
+            <div class="value-head">
+              <span class="value-name">Market Value In Place</span>
+              <span class="value-tag">Financing</span>
+            </div>
+            <p class="value-def">The estimated price for property already installed and operational at its current location, assuming continued use for its intended purpose.</p>
+          </div>
+          <div class="value-item" onclick="toggleValue(this)">
+            <div class="value-head">
+              <span class="value-name">Orderly Liquidation Value</span>
+              <span class="value-tag">Restructuring</span>
+            </div>
+            <p class="value-def">The expected proceeds from a privately negotiated sale, properly advertised over 6–12 months, sold piecemeal with buyers responsible for removal.</p>
+          </div>
+          <div class="value-item" onclick="toggleValue(this)">
+            <div class="value-head">
+              <span class="value-name">Forced Liquidation Value</span>
+              <span class="value-tag">Auction</span>
+            </div>
+            <p class="value-def">The estimated proceeds from a publicly advertised auction under forced sale conditions — accounting for location, marketability, and current economic trends.</p>
+          </div>
+          <div class="value-item" onclick="toggleValue(this)">
+            <div class="value-head">
+              <span class="value-name">Insurable Cash Value</span>
+              <span class="value-tag">Insurance</span>
+            </div>
+            <p class="value-def">The estimated cost to duplicate the equipment, including machine cost, freight, rigging, installation, electrical and pneumatic connections, and foundation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="container">
+    <div class="section-label" data-fade>Specializations</div>
+    <h2 class="section-h2" data-fade>Deep expertise across<br>the industries that build things.</h2>
+    <p class="section-lead" data-fade>We know the equipment because we've spent careers in these industries — not just behind a desk.</p>
+
+    <div class="industries-grid" data-fade>
+      <div class="industry-card">
+        <span class="industry-icon">⚙️</span>
+        <div class="industry-name">Metalworking</div>
+      </div>
+      <div class="industry-card">
+        <span class="industry-icon">🪵</span>
+        <div class="industry-name">Woodworking</div>
+      </div>
+      <div class="industry-card">
+        <span class="industry-icon">🧪</span>
+        <div class="industry-name">Plastics</div>
+      </div>
+      <div class="industry-card">
+        <span class="industry-icon">🏗️</span>
+        <div class="industry-name">Construction</div>
+      </div>
+      <div class="industry-card">
+        <span class="industry-icon">🖨️</span>
+        <div class="industry-name">Printing</div>
+      </div>
+      <div class="industry-card">
+        <span class="industry-icon">🔧</span>
+        <div class="industry-name">Tool &amp; Die / CNC</div>
+      </div>
+      <div class="industry-card">
+        <span class="industry-icon">🏥</span>
+        <div class="industry-name">Medical Equipment</div>
+      </div>
+      <div class="industry-card">
+        <span class="industry-icon">📦</span>
+        <div class="industry-name">Packaging</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section id="clients">
+  <div class="container">
+    <div class="section-label" data-fade>Who we serve</div>
+    <h2 class="section-h2" data-fade>Relied on by the<br>professionals who need it most.</h2>
+    <p class="section-lead" data-fade>Our clients include some of the most demanding institutions in finance, law, and manufacturing.</p>
+    <div class="clients-grid" data-fade>
+      <div class="client-card">
+        <span class="client-icon">🏦</span>
+        <div class="client-name">Banks &amp; Lenders</div>
+      </div>
+      <div class="client-card">
+        <span class="client-icon">📝</span>
+        <div class="client-name">Leasing Companies</div>
+      </div>
+      <div class="client-card">
+        <span class="client-icon">⚖️</span>
+        <div class="client-name">Law Firms</div>
+      </div>
+      <div class="client-card">
+        <span class="client-icon">📊</span>
+        <div class="client-name">Accounting Firms</div>
+      </div>
+      <div class="client-card">
+        <span class="client-icon">🏭</span>
+        <div class="client-name">Manufacturers</div>
+      </div>
+      <div class="client-card">
+        <span class="client-icon">🛡️</span>
+        <div class="client-name">Insurance Carriers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-label" data-fade>Our appraisers</div>
+    <h2 class="section-h2" data-fade>The people behind<br>the valuation.</h2>
+    <p class="section-lead" data-fade>Every appraisal is signed by a certified professional with decades of real-world industry knowledge.</p>
+
+    <div class="team-grid" data-fade>
+      <div class="team-card">
+        <div class="team-avatar"></div>
+        <div class="team-body">
+          <div class="team-name">Dennis Hoff</div>
+          <div class="team-title">President &amp; Senior Appraiser</div>
+          <div class="team-certs">
+            <span class="team-cert">CSA</span>
+            <span class="team-cert">USPAP</span>
+            <span class="team-cert">EAANA</span>
+          </div>
+          <p class="team-bio">President of Hoff Appraisal Associates and a nationally certified capital equipment appraiser. Dennis is a featured speaker at lender appraisal seminars and a longstanding member of the Equipment Appraisers of North America.</p>
+          <a href="mailto:dennis.hoff@hoffappraisal.com" class="team-email">✉ dennis.hoff@hoffappraisal.com</a>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(90deg, #2e271c, #7c2d2d)"></div>
+        <div class="team-body">
+          <div class="team-name">Doug Killion</div>
+          <div class="team-title">Senior Appraiser — Omaha Branch</div>
+          <div class="team-certs">
+            <span class="team-cert">ASA</span>
+            <span class="team-cert">CSA</span>
+            <span class="team-cert">USPAP</span>
+          </div>
+          <p class="team-bio">Manages the Omaha, Nebraska office. With 34+ years in the Tool and Die industry, Doug specializes in all types of Tool and Die and CNC equipment. He holds both CSA and ASA designations.</p>
+          <a href="mailto:doug.killion@hoffappraisal.com" class="team-email">✉ doug.killion@hoffappraisal.com</a>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(90deg, #1a3a2a, #2e5e3e)"></div>
+        <div class="team-body">
+          <div class="team-name">Greg Bohrer</div>
+          <div class="team-title">Capital Equipment Appraiser</div>
+          <div class="team-certs">
+            <span class="team-cert">CSA</span>
+            <span class="team-cert">USPAP</span>
+            <span class="team-cert">EAANA</span>
+          </div>
+          <p class="team-bio">A St. John's University graduate with 25+ years in packaging and graphic arts. Greg brings specialized expertise in printing and packaging equipment to every appraisal engagement.</p>
+          <a href="mailto:greg.bohrer@hoffappraisal.com" class="team-email">✉ greg.bohrer@hoffappraisal.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label" data-fade>Get in touch</div>
+    <h2 class="section-h2" data-fade>Start with a conversation.</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info" data-fade>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-detail-label">Mailing Address</div>
+            <div class="contact-detail-val">P.O. Box 32384<br>Minneapolis, MN 55432</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-val"><a href="tel:6125215700">612.521.5700</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📠</span>
+          <div>
+            <div class="contact-detail-label">Fax</div>
+            <div class="contact-detail-val">612.521.9358</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✉️</span>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-val"><a href="mailto:webinfo@hoffappraisal.com">webinfo@hoffappraisal.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🕐</span>
+          <div>
+            <div class="contact-detail-label">Office Hours</div>
+            <div class="contact-detail-val">Monday – Friday<br>9:00 AM – 4:00 PM CT</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🗺️</span>
+          <div>
+            <div class="contact-detail-label">Branch Office</div>
+            <div class="contact-detail-val">Omaha, Nebraska<br><span style="font-size:12px;opacity:.6">Doug Killion, ASA, CSA</span></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" data-fade onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="field">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Jane" required>
+          </div>
+          <div class="field">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane@yourcompany.com" required>
+        </div>
+        <div class="field">
+          <label for="company">Organization</label>
+          <input type="text" id="company" placeholder="Bank, law firm, manufacturer…">
+        </div>
+        <div class="field">
+          <label for="service">Appraisal Type</label>
+          <select id="service">
+            <option value="">Select a service…</option>
+            <option>Equipment Financing</option>
+            <option>Legal / Estate Planning</option>
+            <option>Tax / Accounting</option>
+            <option>Insurance Valuation</option>
+            <option>Plant Liquidation</option>
+            <option>Orderly Liquidation</option>
+            <option>Forced Liquidation</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Tell us about the equipment</label>
+          <textarea id="message" placeholder="Type of equipment, location, quantity, timeline…"></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">Send Request →</button>
+          <span class="form-note">Confidential. We'll respond within one business day.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span>Hoff</span> Appraisal Associates
+  </div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">
+    © 2026 Hoff Appraisal Associates · Minneapolis, MN · USPAP Compliant · All appraisals are confidential
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Message sent — we'll be in touch shortly.</div>
+
+<script>
+  // NAV SCROLL STATE
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // MOBILE MENU
+  const toggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  toggle.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+  function closeMobile() { mobileNav.classList.remove('open'); }
+
+  // VALUE ACCORDION
+  function toggleValue(el) {
+    document.querySelectorAll('.value-item').forEach(v => {
+      if (v !== el) v.classList.remove('open');
+    });
+    el.classList.toggle('open');
+  }
+
+  // SCROLL FADE IN
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('[data-fade]').forEach(el => observer.observe(el));
+
+  // FORM SUBMIT
+  function handleSubmit(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
